@@ -23,13 +23,16 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            flex-wrap: wrap;
             gap: 15px;
-            margin-bottom: auto;
-            padding-top: 50px;
+            margin: auto;
+            padding: 50px 16px 20px;
         }
 
         #fortune-box {
+            box-sizing: border-box;
             width: 400px;
+            max-width: 100%;
             min-height: 100px;
             padding: 20px;
             border: 3px solid #4CAF50;
@@ -84,7 +87,24 @@
             background-color: #FF9800;
         }
 
+        #btn-new {
+            flex-basis: 100%;
+            max-width: 240px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            color: #fff;
+            background-color: #2E7D32;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #btn-new:hover {
+            background-color: #1B5E20;
+        }
+
         footer {
+            box-sizing: border-box;
             width: 100%;
             text-align: center;
             padding: 20px 0;
@@ -99,16 +119,18 @@
 
     <div class="main-container">
 
-        <div id="fortune-box">
+        <div id="fortune-box" aria-live="polite">
             <p id="fortune-text">Your fortune is loading...</p>
         </div>
 
         <div class="controls">
-            <button class="control-button" id="btn-font-color" title="Change Font Color"></button>
-            <button class="control-button" id="btn-bg-color" title="Change Background Color"></button>
-            <button class="control-button" id="btn-border-color" title="Change Border Color"></button>
-            <button class="control-button" id="btn-font-style" title="Change Font Style"></button>
+            <button class="control-button" id="btn-font-color" title="Change Font Color" aria-label="Change Font Color"></button>
+            <button class="control-button" id="btn-bg-color" title="Change Background Color" aria-label="Change Background Color"></button>
+            <button class="control-button" id="btn-border-color" title="Change Border Color" aria-label="Change Border Color"></button>
+            <button class="control-button" id="btn-font-style" title="Change Font Style" aria-label="Change Font Style"></button>
         </div>
+
+        <button id="btn-new" type="button">Tell me another fortune</button>
 
     </div>
 
@@ -139,11 +161,17 @@
             const borderColorBtn = document.getElementById('btn-border-color');
             const fontStyleBtn = document.getElementById('btn-font-style');
 
+            let lastIndex = -1;
             function displayRandomFortune() {
-                const randomIndex = Math.floor(Math.random() * fortunes.length);
+                let randomIndex;
+                do {
+                    randomIndex = Math.floor(Math.random() * fortunes.length);
+                } while (randomIndex === lastIndex); // never the same fortune twice in a row
+                lastIndex = randomIndex;
                 fortuneText.textContent = fortunes[randomIndex];
             }
             displayRandomFortune();
+            document.getElementById('btn-new').addEventListener('click', displayRandomFortune);
 
             const fontColors = ['#333', '#D32F2F', '#1976D2', '#2E7D32'];
             let fontColorIndex = 0;
